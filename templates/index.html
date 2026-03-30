@@ -4,16 +4,16 @@
     <title>Guild Dashboard</title>
 </head>
 <body>
-    <h1>🏆 Guild Leaderboard</h1>
-    <table border="1">
-        <tr><th>Rank</th><th>Name</th><th>Points</th></tr>
-        {% for i in range(data|length) %}
-        <tr>
-            <td>{{i+1}}</td>
-            <td>{{data[i][0]}}</td>
-            <td>{{data[i][1]}}</td>
-        </tr>
+    <h1>🔥 Guild System Working</h1>
+
+    {% if data %}
+        <ul>
+        {% for name, points in data %}
+            <li>{{name}} - {{points}} pts</li>
         {% endfor %}
-    </table>
+        </ul>
+    {% else %}
+        <p>No data yet</p>
+    {% endif %}
 </body>
 </html>
